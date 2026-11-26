@@ -3,7 +3,7 @@ import threading
 from datetime import datetime
 from typing import Dict, Any, Type
 from sqlalchemy import (
-    create_engine, Column, Integer, String, Text, Boolean, DateTime, JSON
+    create_engine, Column, Integer, String, Text, Boolean, DateTime, JSON, text
 )
 from sqlalchemy.orm import declarative_base, sessionmaker
 from config import config
