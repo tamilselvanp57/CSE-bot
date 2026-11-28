@@ -1,0 +1,52 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: cse-bot
+  labels:
+    app: cse-bot-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cse-bot-backend
+  template:
+    metadata:
+      labels:
+        app: cse-bot-backend
+    spec:
+      containers:
+        - name: backend
+          image: tamilselvanp57/csebot-backend:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: cse-bot-secrets
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: cse-bot-secrets
+                  key: DATABASE_URL
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "640Mi"
+              cpu: "700m"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 20

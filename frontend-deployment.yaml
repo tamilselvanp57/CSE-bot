@@ -1,0 +1,31 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  namespace: cse-bot
+  labels:
+    app: cse-bot-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cse-bot-frontend
+  template:
+    metadata:
+      labels:
+        app: cse-bot-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: tamilselvanp57/csebot-frontend:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"

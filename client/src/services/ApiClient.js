@@ -29,12 +29,11 @@ export class ApiClient {
           headers['Authorization'] = `Bearer ${user.token}`
         }
       }
-    } catch (e) {
+    } catch {
       // Ignore parse errors
     }
     return headers
   }
-
   async sendQuestion(question, sessionId, userEmail = null, userRole = null) {
     try {
       const response = await fetch(`${this.baseUrl}/chat`, {
@@ -59,36 +58,10 @@ export class ApiClient {
       }
     } catch (error) {
       console.error("[ApiClient] Network / Chat error:", error)
-      
-      // Fallback attempt to production URL if local API fails in production
-      if (this.baseUrl !== DEFAULT_PROD_URL && window.location.hostname !== 'localhost') {
-        console.warn("[ApiClient] Retrying with production Render backend...")
-        try {
-          const fallbackRes = await fetch(`${DEFAULT_PROD_URL}/chat`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              question: question.trim(),
-              session_id: sessionId,
-              user_email: userEmail,
-              user_role: userRole
-            })
-          })
-          if (fallbackRes.ok) {
-            const data = await fallbackRes.json()
-            return {
-              answer: data.answer || "I apologize, I couldn't generate a response.",
-              agentName: data.agent_name || "reception_agent"
-            }
-          }
-        } catch (fallbackErr) {
-          console.error("[ApiClient] Fallback error:", fallbackErr)
-        }
-      }
-
       throw error
     }
   }
+
 
   async registerStudent(studentData) {
     const response = await fetch(`${this.baseUrl}/auth/student/register`, {

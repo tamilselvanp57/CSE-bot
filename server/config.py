@@ -35,7 +35,7 @@ class AppConfig:
         if self._llm is None:
             print("[AppConfig] Instantiating Groq Llama-3.3-70b LLM Singleton...")
             self._llm = ChatGroq(
-                model_name="llama-3.3-70b-versatile",
+                model_name="openai/gpt-oss-120b",
                 groq_api_key=self.groq_api_key,
                 temperature=0.3
             )
